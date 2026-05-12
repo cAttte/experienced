@@ -27,8 +27,7 @@ simpleinterpolation = { workspace = true }
 xpd-database = { workspace = true }
 xpd-common = { workspace = true }
 xpd-util = { workspace = true }
-mee6 = "0.1"
+mee6 = { workspace = true }
 
 # general utils
-rand = "0.10"
 dashmap = "6"

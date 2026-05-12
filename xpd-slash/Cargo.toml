@@ -34,7 +34,7 @@ xpd-rank-card = { workspace = true }
 xpd-database = { workspace = true }
 xpd-common = { workspace = true }
 xpd-util = { workspace = true }
-mee6 = "0.1"
+mee6 = { workspace = true }
 
 # data formats
 serde = { version = "1", features = ["derive"] }

@@ -26,3 +26,6 @@ xpd-rank-card = { path = "xpd-rank-card" }
 xpd-database = { path = "xpd-database" }
 xpd-util = { path = "xpd-util" }
 xpd-slash-defs = { path = "xpd-slash-defs" }
+
+[profile.dev]
+debug = 1

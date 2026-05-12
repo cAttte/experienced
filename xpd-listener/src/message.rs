@@ -1,6 +1,5 @@
 use std::{borrow::Cow, collections::HashMap};
 
-use rand::RngExt as _;
 use twilight_model::{
     channel::message::AllowedMentions,
     gateway::payload::incoming::MessageCreate,
@@ -10,10 +9,7 @@ use twilight_model::{
         marker::{GuildMarker, RoleMarker, UserMarker},
     },
 };
-use xpd_common::{
-    DEFAULT_MAX_XP_PER_MESSAGE, DEFAULT_MESSAGE_COOLDOWN, DEFAULT_MIN_XP_PER_MESSAGE, GuildConfig,
-    RoleReward,
-};
+use xpd_common::{DEFAULT_MESSAGE_COOLDOWN, GuildConfig, RoleReward};
 use xpd_util::DisplayName;
 
 use crate::{Error, XpdListenerInner};
@@ -44,12 +40,6 @@ impl XpdListenerInner {
         let this_message_sts = xpd_util::snowflake_to_timestamp(msg.id);
 
         let guild_config = self.get_guild_config(guild_id).await?;
-        let config_max_xp_per_msg = guild_config
-            .max_xp_per_message
-            .unwrap_or(DEFAULT_MAX_XP_PER_MESSAGE);
-        let config_min_xp_per_msg = guild_config
-            .min_xp_per_message
-            .unwrap_or(DEFAULT_MIN_XP_PER_MESSAGE);
 
         // if the last message timestamp plus the cooldown period is larger than the current sent at epoch,
         // we want to return immediately because the "expiry time" is still in the future
@@ -70,12 +60,7 @@ impl XpdListenerInner {
             return Ok(());
         }
 
-        let xp_added: i64 = if config_max_xp_per_msg == config_min_xp_per_msg {
-            config_max_xp_per_msg
-        } else {
-            rand::rng().random_range(config_min_xp_per_msg..=config_max_xp_per_msg)
-        }
-        .into();
+        let xp_added = ((msg.content.chars().count() as f64) / 10.0).sqrt().ceil() as i64;
 
         let xp_i64 = xpd_database::add_xp(&self.db, msg.author.id, guild_id, xp_added).await?;
         let xp = u64::try_from(xp_i64).unwrap_or(0);

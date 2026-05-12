@@ -89,10 +89,15 @@ async fn gen_leaderboard(
     let mut description = String::with_capacity(256 + users.len() * 128);
     writeln!(description, "### Leaderboard")?;
     for (i, user) in page_users.iter().enumerate() {
-        let level = mee6::LevelInfo::new(user.xp.try_into().unwrap_or(0)).level();
+        let xp = user.xp.try_into().unwrap_or(0);
+        let level = mee6::LevelInfo::new(xp).level();
         // first_user_idx is zero-indexed, so we need to add 1
         let rank = first_user_idx + i + 1;
-        writeln!(description, "**#{rank}.** <@{}> - Level {level}", user.id)?;
+        writeln!(
+            description,
+            "{rank}. <@{}> \u{2013} Level {level} ({xp} xp)",
+            user.id
+        )?;
     }
 
     let control_options = control_options(zpage, next_page_exists);

@@ -148,7 +148,7 @@ impl XpdListenerInner {
 
 impl RequiredDiscordResources for XpdListenerInner {
     fn required_intents() -> Intents {
-        Intents::GUILDS | Intents::GUILD_MESSAGES | Intents::GUILD_MODERATION
+        Intents::GUILDS | Intents::GUILD_MESSAGES | Intents::GUILD_MODERATION | Intents::MESSAGE_CONTENT
     }
 
     fn required_events() -> EventTypeFlags {
