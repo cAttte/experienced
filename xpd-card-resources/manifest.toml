@@ -56,6 +56,21 @@ background_xp_count = [255, 255, 255]
 foreground_xp_count = [255, 255, 255]
 font = "Roboto"
 
+[[cards]]
+display_name = "Hotbar"
+internal_name = "hotbar.svg"
+file = "./cards/hotbar.svg"
+username = [255, 255, 255]
+rank = [255, 255, 255]
+level = [128, 255, 32]
+border = [0, 0, 0]
+background = [30, 30, 30]
+progress_foreground = [128, 255, 32]
+progress_background = [0, 0, 0]
+background_xp_count = [0, 0, 0]
+foreground_xp_count = [128, 255, 32]
+font = "Mojang"
+
 [[toys]]
 display_name = "Airplane"
 internal_name = "airplane.png"
@@ -140,3 +155,63 @@ file = "./icons/Cyana/tree.png"
 display_name = "Miku"
 internal_name = "miku.png"
 file = "./icons/Fripe/miku.png"
+
+[[toys]]
+display_name = "Trophy"
+internal_name = "trophy.png"
+file = "./icons/dima/trophy.png"
+
+[[toys]]
+display_name = "Axolotl"
+internal_name = "axolotl.png"
+file = "./icons/dima/axolotl.png"
+
+[[toys]]
+display_name = "Salamander"
+internal_name = "salamander.png"
+file = "./icons/dima/salamander.png"
+
+[[toys]]
+display_name = "Larva"
+internal_name = "larva.png"
+file = "./icons/dima/larva.png"
+
+[[toys]]
+display_name = "Egg"
+internal_name = "egg.png"
+file = "./icons/dima/egg.png"
+
+[[toys]]
+display_name = "Embryo"
+internal_name = "embryo.png"
+file = "./icons/dima/embryo.png"
+
+[[toys]]
+display_name = "Artist"
+internal_name = "artist.png"
+file = "./icons/dima/artist.png"
+
+[[toys]]
+display_name = "Developer"
+internal_name = "developer.png"
+file = "./icons/dima/developer.png"
+
+[[toys]]
+display_name = "OG"
+internal_name = "og.png"
+file = "./icons/dima/og.png"
+
+[[toys]]
+display_name = "Trusted"
+internal_name = "trusted.png"
+file = "./icons/dima/trusted.png"
+
+[[toys]]
+display_name = "Verified"
+internal_name = "verified.png"
+file = "./icons/dima/verified.png"
+
+[[toys]]
+display_name = "Staff"
+internal_name = "staff.png"
+file = "./icons/dima/staff.png"

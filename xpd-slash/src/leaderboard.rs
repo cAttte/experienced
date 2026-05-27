@@ -137,7 +137,7 @@ fn control_options(zpage: usize, next_page_exists: bool) -> [Component; 5] {
             id: None,
         },
         Button {
-            custom_id: Some((zpage - 1).to_string()),
+            custom_id: Some(zpage.saturating_sub(1).to_string()),
             disabled: zpage == 0,
             emoji: Some(EmojiReactionType::Unicode {
                 name: "⬅".to_string(),

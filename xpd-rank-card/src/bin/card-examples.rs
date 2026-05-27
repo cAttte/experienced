@@ -33,6 +33,7 @@ fn render_classic_l() -> Result<(), Error> {
         needed: 100 - xp,
         customizations,
         avatar: VALK_PFP.to_string(),
+        items: vec![],
     };
     let output = state.sync_render(&context)?;
     std::fs::write("rendered-cards/renderer_test_classic_l.png", output).unwrap();
@@ -55,6 +56,7 @@ fn render_classic_r() -> Result<(), Error> {
         needed: 100 - xp,
         customizations,
         avatar: VALK_PFP.to_string(),
+        items: vec![],
     };
     let output = state.sync_render(&context)?;
     std::fs::write("rendered-cards/renderer_test_classic_r.png", output).unwrap();
@@ -77,6 +79,7 @@ fn render_vertical() -> Result<(), Error> {
         needed: 100 - xp,
         customizations,
         avatar: VALK_PFP.to_string(),
+        items: vec![],
     };
     let svg = state.render_svg(&context)?;
     let png = state.sync_render(&context)?;
@@ -100,6 +103,7 @@ fn render_vertical_procedural() {
                 needed: 100 - xp,
                 customizations: state.customizations_for("vertical.svg").unwrap().clone(),
                 avatar: VALK_PFP.to_string(),
+                items: vec![],
             };
             let output = state.sync_render(&context).unwrap();
             std::fs::write(

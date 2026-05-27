@@ -15,6 +15,7 @@ fn main() {
         needed: 213,
         customizations: state.default_customizations().clone(),
         avatar: VALK_PFP.to_string(),
+        items: vec![],
     };
     let mut total = 0.0;
     let times = 10000;

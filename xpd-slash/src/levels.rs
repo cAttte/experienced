@@ -115,6 +115,14 @@ pub async fn gen_card(
     let (customizations, avatar) = try_join!(customizations_future, avatar_future)?;
     #[allow(clippy::cast_sign_loss, clippy::cast_possible_truncation)]
     let percentage = (level_info.percentage() * 100.0).round() as u64;
+    let items = guild_id
+        .and_then(|gid| {
+            state
+                .hotbar_config
+                .as_ref()
+                .map(|cfg| cfg.resolve_items(&state.cache, gid, user.id))
+        })
+        .unwrap_or_else(|| vec![None; 9]);
     let png = state
         .svg
         .render(xpd_rank_card::Context {
@@ -126,6 +134,7 @@ pub async fn gen_card(
             needed: mee6::xp_needed_for_level(level_info.level() + 1),
             customizations,
             avatar,
+            items,
         })
         .await?;
     Ok(Attachment {

@@ -1,0 +1,88 @@
+# Maps Discord role IDs to hotbar icons.
+# Order in this file = order in the hotbar (left to right).
+# Level roles are non-stackable: only the first match is used.
+# Roles with a forced `slot` always go in that position (1-based).
+
+# --- Level roles (non-stackable, first match wins) ---
+
+# Axolotl [30]
+[[roles]]
+id = 1500720290651439254
+icon = "axolotl.png"
+level = true
+
+# Salamander [20]
+[[roles]]
+id = 1281236507713343529
+icon = "salamander.png"
+level = true
+
+# Larva [15]
+[[roles]]
+id = 1281235904274366577
+icon = "larva.png"
+level = true
+
+# Embryo [10]
+[[roles]]
+id = 1507284769526911006
+icon = "embryo.png"
+level = true
+
+# Egg [3]
+[[roles]]
+id = 1281235015413530679
+icon = "egg.png"
+level = true
+
+# --- Regular roles ---
+
+# Artist
+[[roles]]
+id = 1274423279507083345
+icon = "artist.png"
+
+# Developer
+[[roles]]
+id = 1277042189284806716
+icon = "developer.png"
+
+# Original Gangster
+[[roles]]
+id = 1278068081809166417
+icon = "og.png"
+
+# Trusted
+[[roles]]
+id = 1279178392486412338
+icon = "trusted.png"
+
+# Verified
+[[roles]]
+id = 1197793368697229332
+icon = "verified.png"
+
+# --- Trophy roles ---
+
+# BACAP Trophy
+[[roles]]
+id = 1197791841865699379
+icon = "trophy.png"
+
+# FAD Trophy
+[[roles]]
+id = 1198710907904217148
+icon = "trophy.png"
+
+# BTW Trophy
+[[roles]]
+id = 1197792064717459596
+icon = "trophy.png"
+
+# --- Forced slot ---
+
+# Staff (always last slot)
+[[roles]]
+id = 1197785135827910757
+icon = "staff.png"
+slot = 9

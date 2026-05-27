@@ -10,6 +10,7 @@ mod error;
 mod experience;
 mod gdpr;
 mod help;
+pub mod hotbar;
 mod leaderboard;
 mod levels;
 mod manage_card;
@@ -71,6 +72,7 @@ impl XpdSlash {
         event_bus: EventBus,
     ) -> Self {
         let svg = SvgState::new("xpd-card-resources").expect("Failed to initialize card renderer");
+        let hotbar_config = hotbar::HotbarConfig::load("xpd-card-resources/hotbar-roles.toml");
         let rt = Handle::current();
         let state = SlashState {
             db,
@@ -85,6 +87,7 @@ impl XpdSlash {
             control_guild,
             owners: owners.into(),
             event_bus,
+            hotbar_config,
         };
         Self { state }
     }
@@ -156,6 +159,7 @@ pub struct SlashState {
     pub owners: Arc<[Id<UserMarker>]>,
     pub control_guild: Id<GuildMarker>,
     pub event_bus: EventBus,
+    pub hotbar_config: Option<hotbar::HotbarConfig>,
 }
 
 impl SlashState {

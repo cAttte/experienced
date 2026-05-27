@@ -36,6 +36,9 @@ pub struct Context {
     pub customizations: customizations::Customizations,
     /// Base64-encoded PNG string.
     pub avatar: String,
+    /// Hotbar item slots (up to 9). Each is an optional image name referencing a toy/icon.
+    #[serde(default)]
+    pub items: Vec<Option<String>>,
 }
 
 #[derive(Clone)]
