@@ -215,3 +215,13 @@ file = "./icons/dima/verified.png"
 display_name = "Staff"
 internal_name = "staff.png"
 file = "./icons/dima/staff.png"
+
+[[toys]]
+display_name = "Cool Person"
+internal_name = "coolperson.png"
+file = "./icons/dima/coolperson.png"
+
+[[toys]]
+display_name = "Transcended"
+internal_name = "transcended.png"
+file = "./icons/dima/transcended.png"

@@ -37,6 +37,16 @@ level = true
 
 # --- Regular roles ---
 
+# TRANSCENDED
+[[roles]]
+id = 1269499075116666974
+icon = "transcended.png"
+
+# Cool Person
+[[roles]]
+id = 1269499075116666970
+icon = "coolperson.png"
+
 # Artist
 [[roles]]
 id = 1274423279507083345
@@ -47,15 +57,15 @@ icon = "artist.png"
 id = 1277042189284806716
 icon = "developer.png"
 
-# Original Gangster
-[[roles]]
-id = 1278068081809166417
-icon = "og.png"
-
 # Trusted
 [[roles]]
 id = 1279178392486412338
 icon = "trusted.png"
+
+# Original Gangster
+[[roles]]
+id = 1278068081809166417
+icon = "og.png"
 
 # Verified
 [[roles]]
