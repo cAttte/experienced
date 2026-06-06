@@ -1,0 +1,47 @@
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: experienced
+      POSTGRES_PASSWORD: experienced
+      POSTGRES_DB: experienced
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U experienced"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  bot:
+    build:
+      context: .
+      dockerfile: xpd-gateway/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://experienced:experienced@db/experienced
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      CONTROL_GUILD: ${CONTROL_GUILD}
+      RUST_LOG: info
+    volumes:
+      - ./xpd-card-resources:/app/xpd-card-resources
+
+  setcommands:
+    build:
+      context: .
+      dockerfile: xpd-setcommands/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN}
+      CONTROL_GUILD: ${CONTROL_GUILD}
+    profiles:
+      - setup
+
+volumes:
+  pgdata:
