@@ -20,16 +20,12 @@ pub async fn get_level(
     guild_id: Id<GuildMarker>,
     target: MemberDisplayInfo,
     invoker: Id<UserMarker>,
-    showoff: Option<bool>,
     state: SlashState,
 ) -> Result<XpdInteractionResponse, Error> {
     let rank_stats = state.get_user_stats(target.id, guild_id);
     let guild_config = xpd_database::guild_config(&state.db, guild_id);
     let (rank_stats, guild_config) = try_join!(rank_stats, guild_config)?;
-    let flags = if showoff
-        .or_else(|| guild_config.map(|cfg| cfg.guild_card_default_show_off))
-        .is_some_and(|v| v)
-    {
+    let flags = if guild_config.is_none_or(|cfg| cfg.guild_card_default_show_off) {
         MessageFlags::empty()
     } else {
         MessageFlags::EPHEMERAL

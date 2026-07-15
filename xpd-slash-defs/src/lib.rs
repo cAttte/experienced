@@ -22,7 +22,7 @@ use crate::{
     config::ConfigCommand,
     experience::XpCommand,
     gdpr::GdprCommand,
-    levels::{LeaderboardCommand, RankCommand},
+    levels::{LeaderboardCommand, SealevelCommand},
     manage::ManageCommand,
 };
 
@@ -37,7 +37,7 @@ pub struct HelpCommand;
 pub fn get_commands() -> Vec<Command> {
     vec![
         XpCommand::create_command().into(),
-        RankCommand::create_command().into(),
+        SealevelCommand::create_command().into(),
         CardCommand::create_command().into(),
         HelpCommand::create_command().into(),
         GdprCommand::create_command().into(),

@@ -18,6 +18,17 @@ services:
     depends_on:
       - postgres
 
+  setcommands:
+    build:
+      context: .
+      dockerfile: ./xpd-setcommands/Dockerfile
+    networks:
+      - xpd-network
+    env_file:
+      - .env
+    profiles:
+      - setup
+
   postgres:
     image: postgres:18
     restart: unless-stopped

@@ -11,19 +11,22 @@ pub struct LeaderboardCommand {
     pub user: Option<ResolvedUser>,
     #[command(desc = "Page to jump to", min_value = 1)]
     pub page: Option<i64>,
-    #[command(desc = "Want to show this off to everyone?")]
-    pub show_off: Option<bool>,
 }
 
 #[derive(CommandModel, CreateCommand)]
 #[command(
-    name = "rank",
-    desc = "Check someone's rank and level",
+    name = "sealevel",
+    desc = "Check ranks and levels",
     dm_permission = false
 )]
-pub struct RankCommand {
-    #[command(desc = "User to check level of")]
+pub enum SealevelCommand {
+    #[command(name = "view")]
+    View(SealevelViewCommand),
+}
+
+#[derive(CommandModel, CreateCommand)]
+#[command(name = "view", desc = "Check someone's rank and level")]
+pub struct SealevelViewCommand {
+    #[command(desc = "User to check level of (defaults to you)")]
     pub user: Option<ResolvedUser>,
-    #[command(desc = "Show off this card publicly")]
-    pub show_off: Option<bool>,
 }

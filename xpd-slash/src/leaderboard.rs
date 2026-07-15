@@ -45,7 +45,7 @@ pub async fn leaderboard(
             &state,
             guild_id,
             zpage.try_into().map_err(|_| Error::PageDoesNotExist)?,
-            guild_command.show_off,
+            true,
         )
         .await?,
     ))
@@ -57,9 +57,9 @@ async fn gen_leaderboard(
     state: &SlashState,
     guild_id: Id<GuildMarker>,
     zpage: usize,
-    show_off: Option<bool>,
+    show_off: bool,
 ) -> Result<XpdInteractionData, Error> {
-    let is_ephemeral = !(show_off.unwrap_or(true));
+    let is_ephemeral = !show_off;
     let users_in_guild = xpd_database::get_guild_leaderboard(&state.db, guild_id).await?;
     let cache = state.cache.clone();
     let users = tokio::task::spawn_blocking(move || {
@@ -208,7 +208,7 @@ pub async fn process_modal_submit(
             &state,
             guild_id,
             zpage.try_into().map_err(|_| Error::PageDoesNotExist)?,
-            Some(true),
+            true,
         )
         .await?,
     ))
@@ -282,7 +282,7 @@ pub async fn process_message_component(
                 .is_none_or(|f| !f.contains(MessageFlags::EPHEMERAL));
             Ok(XpdInteractionResponse::new(
                 InteractionResponseType::UpdateMessage,
-                gen_leaderboard(&state, guild_id, offset, Some(show_delete_btn)).await?,
+                gen_leaderboard(&state, guild_id, offset, show_delete_btn).await?,
             ))
         }
     }

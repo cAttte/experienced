@@ -95,7 +95,7 @@ pub struct ConfigCommandGet;
 pub struct ConfigCommandPermsCheckup;
 
 #[derive(CommandModel, CreateCommand)]
-#[command(name = "rank_card", desc = "Change settings for the /rank command")]
+#[command(name = "rank_card", desc = "Change settings for the /sealevel view command")]
 pub struct ConfigCommandRankCard {
     #[command(desc = "Show off the card to all users by default")]
     pub show_off_by_default: Option<bool>,

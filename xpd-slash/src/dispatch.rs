@@ -19,7 +19,7 @@ use xpd_slash_defs::{
     config::ConfigCommand,
     experience::XpCommand,
     gdpr::GdprCommand,
-    levels::{LeaderboardCommand, RankCommand},
+    levels::{LeaderboardCommand, SealevelCommand},
     manage::ManageCommand,
     rewards::RewardsCommand,
 };
@@ -135,8 +135,8 @@ async fn process_slash_cmd(
 ) -> Result<XpdInteractionResponse, Error> {
     match data.name.as_str() {
         "help" => Ok(crate::help::help()),
-        "rank" => {
-            let data = RankCommand::from_interaction(data.into())?;
+        "sealevel" => {
+            let SealevelCommand::View(data) = SealevelCommand::from_interaction(data.into())?;
             let target = data.user.map_or_else(
                 || invoker.clone(),
                 |ru| {
@@ -154,14 +154,8 @@ async fn process_slash_cmd(
                     }
                 },
             );
-            crate::levels::get_level(
-                guild_id.ok_or(Error::NoGuildId)?,
-                target,
-                invoker.id,
-                data.show_off,
-                state,
-            )
-            .await
+            crate::levels::get_level(guild_id.ok_or(Error::NoGuildId)?, target, invoker.id, state)
+                .await
         }
         "xp" => {
             crate::experience::process_xp(
@@ -248,8 +242,6 @@ async fn process_slash_cmd(
     }
 }
 
-const DEFAULT_SHOWOFF: Option<bool> = None;
-
 async fn process_user_cmd(
     data: CommandData,
     guild_id: Id<GuildMarker>,
@@ -267,7 +259,7 @@ async fn process_user_cmd(
     let nick = resolved.members.get(&user.id).and_then(|v| v.nick.clone());
     let target = MemberDisplayInfo::from(user).with_nick(nick);
 
-    crate::levels::get_level(guild_id, target, invoker.id, DEFAULT_SHOWOFF, state).await
+    crate::levels::get_level(guild_id, target, invoker.id, state).await
 }
 
 async fn process_msg_cmd(
@@ -288,5 +280,5 @@ async fn process_msg_cmd(
     let nick = resolved.members.get(&user.id).and_then(|v| v.nick.clone());
     let target = MemberDisplayInfo::from(user).with_nick(nick);
 
-    crate::levels::get_level(guild_id, target, invoker.id, DEFAULT_SHOWOFF, state).await
+    crate::levels::get_level(guild_id, target, invoker.id, state).await
 }
