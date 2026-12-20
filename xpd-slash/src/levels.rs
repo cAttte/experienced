@@ -1,7 +1,7 @@
 use base64::Engine;
 use tokio::try_join;
 use twilight_model::{
-    channel::message::MessageFlags,
+    channel::message::{AllowedMentions, MessageFlags},
     http::{attachment::Attachment, interaction::InteractionResponseType},
     id::{
         Id,
@@ -79,9 +79,12 @@ async fn generate_level_response(
     rank: i64,
     flags: MessageFlags,
 ) -> Result<XpdInteractionResponse, Error> {
+    let user_id = user.id;
     let card = gen_card(state.clone(), user, Some(guild_id), level_info, rank).await?;
     Ok(XpdInteractionData::new()
+        .allowed_mentions(AllowedMentions::default())
         .attachments([card])
+        .content(format!("<@{user_id}>'s level:"))
         .flags(flags)
         .into_interaction_response(InteractionResponseType::ChannelMessageWithSource))
 }
